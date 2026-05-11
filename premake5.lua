@@ -44,9 +44,12 @@ defines
 filter "system:windows"
 systemversion "latest"
 
+-- SDE-8: vendor audio stays optimized in Debug.
 filter "configurations:Debug"
 runtime "Debug"
 symbols "on"
+optimize "speed"
+flags { "NoRuntimeChecks" }
 
 filter "configurations:Release"
 runtime "Release"
@@ -54,4 +57,4 @@ optimize "on"
 
 filter "configurations:Dist"
 runtime "Release"
-optimize "on" 
+optimize "on"
